@@ -1,0 +1,16 @@
+name: Validate repository-specific Copilot skill
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/skills/zenith-model-packaging/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-skill:
+    uses: alexandrepedrosaai/Windows-AGI-Mesh/.github/workflows/copilot-skill-consumer-validation.yml@c505065635d9c6a077626048aabf370d046658ac
+    with:
+      consumer_id: zenith-model-packaging
